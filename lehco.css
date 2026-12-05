@@ -157,3 +157,6 @@ dialog.player .x{position:absolute;top:-14px;right:-14px;width:44px;height:44px;
 .tl dt{font-family:var(--serif);font-weight:600;color:var(--gold);padding-right:18px}
 .tl dd a,.tl .lede a,.tl .credit a{color:var(--gold)}
 @media(max-width:560px){.tl dl{grid-template-columns:1fr}.tl dt{border-bottom:0;padding-bottom:0}.tl dd{padding-top:6px}}
+.inbox-box{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin:30px 0}
+.inbox-box h2{margin:0 0 6px;font-size:clamp(1.3rem,3.4vw,1.8rem)}
+.inbox-box .signup{margin-top:16px}
