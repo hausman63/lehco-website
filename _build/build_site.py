@@ -19,6 +19,12 @@ try:
 except Exception:
     CSSV = '1'
 TRI = '<span class="tri" aria-hidden="true"></span>'
+def SIGNUP(key, head='Get one Lehigh County story like this every Sunday.', sub='Free, one email a week, written for people who live here. Unsubscribe any time.'):
+    """Kit signup box for story pages. key keeps the input id unique when a page has two boxes."""
+    return (f'<div class="inbox-box" id="signup-{key}"><h2>{E(head)}</h2><p class="lede">{E(sub)}</p>'
+            f'<form class="signup" action="https://app.kit.com/forms/10222433/subscriptions" method="post">'
+            f'<label for="nl-{key}">Email address</label><input id="nl-{key}" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">'
+            f'<button class="btn" type="submit">Send me the week</button></form></div>')
 def ytid(u):
     m = re.search(r'(?:v=|shorts/|youtu\.be/)([\w-]{11})', u or ''); return m.group(1) if m else ''
 rows = [r for r in rows if ytid(r['youtube'])]
@@ -74,6 +80,8 @@ def page(title, desc, path, body, extra=''):
 </html>
 '''
 STORIES = [
+ ('lehigh-valley-mall.html', 'Lehigh Valley Mall at 50', 'A spiral ramp, two fountains and an apology for the traffic, 1976.'),
+ ('crum-stadium.html', 'J. Birney Crum Stadium', '22,000 seats, a helicopter, and the coach it is named for.'),
  ('mack-trucks.html', 'Mack Trucks', 'Born in Allentown in 1905, with a snarling bulldog on the hood.'),
  ('liberty-bell-hidden-allentown.html', "The Liberty Bell's hideout", "Nine months under the floor of Zion's Reformed Church, 1777."),
  ('a-treat-soda.html', 'A-Treat soda', 'Bottled in Allentown since 1918. Birch beer included.'),
@@ -226,6 +234,7 @@ lights = f"""{top('st')}
 <p class="lede">In June 2015, a stone wall built by WPA workers in the 1930s gave way in heavy rain. That winter the lights went downtown to Hamilton Street instead. They came home in 2016.</p>
 <div class="acts"><a class="btn" href="https://www.youtube.com/shorts/{LV}" data-yt="{LV}">{TRI} Watch the story</a><a class="btn ghost" href="https://www.allentownpa.gov/LITP" target="_blank" rel="noopener">Tickets from the City of Allentown</a></div></div>
 </div>
+{SIGNUP('lights-top', 'Like this story? Get one every Sunday.')}
 <div class="tl">
 <h2>How it went</h2>
 <dl>
@@ -249,11 +258,82 @@ lights = f"""{top('st')}
 <dt>Tickets</dt><dd>Sold in advance online by the city. <a href="https://www.allentownpa.gov/LITP" target="_blank" rel="noopener">Check the city's page</a> for prices and any changes before you go. Proceeds benefit local nonprofits.</dd>
 </dl>
 <p class="credit">Sources: City of Allentown; PoliticsPA (2010); WFMZ; CBS Philadelphia (2025); LVP News; Lehigh Valley Public Media. LEHCO is not affiliated with the City of Allentown or the event. Spot a mistake? <a href="mailto:{MAIL}">Tell us</a> and the correction gets pinned.</p>
-<p class="lede" style="margin-top:28px">What year did your family first drive through? <a href="/#weekly">Get one Lehigh County story like this every Sunday.</a></p>
+<p class="lede" style="margin-top:28px">What year did your family first drive through?</p>
+{SIGNUP('lights-bottom')}
 </div>
 </div></section>
 </main>"""
 out('lights-in-the-parkway.html', page('Lights in the Parkway history: 30 seasons in Allentown, and the year it moved', 'The history of Lights in the Parkway in Allentown, PA: started in 1996, moved downtown in 2015 after a WPA wall collapsed, and opens its 30th season November 27, 2026.', '/lights-in-the-parkway.html', lights))
+
+MALLV = 'Mp7KUzIcNrQ'
+mall = f"""{top('st')}
+<main>
+<section class="pagehead"><div class="wrap">
+<h1>Lehigh Valley Mall at 50: the spiral ramp, the fountains and the traffic apology.</h1>
+<p class="lede">On October 6, 1976, Whitehall Township got the mall it had been promised for years. Here is how it opened, and what the 1995 makeover took away.</p>
+</div></section>
+<section class="sec tight"><div class="wrap">
+<div class="today">
+<a class="card big" href="https://www.youtube.com/shorts/{MALLV}" data-yt="{MALLV}" target="_blank" rel="noopener" aria-label="Play: Lehigh Valley Mall at 50"><img src="https://i.ytimg.com/vi/{MALLV}/hqdefault.jpg" alt=""><span class="play">{TRI}</span><span class="meta"><strong>The whole story in sixty seconds</strong></span></a>
+<div><p class="when">Opened Wednesday, October 6, 1976</p><h2>A spiral ramp around a fountain.</h2>
+<p class="lede">For years, a big shopping center by Route 22 and MacArthur Road was promised and dropped. Then Kravco built it, and the Lehigh Valley went to the mall.</p>
+<div class="acts"><a class="btn" href="https://www.youtube.com/shorts/{MALLV}" data-yt="{MALLV}">{TRI} Watch the story</a></div></div>
+</div>
+{SIGNUP('mall-top', 'Like this story? Get one every Sunday.')}
+<div class="tl">
+<h2>How it went</h2>
+<dl>
+<dt>Before 1976</dt><dd>A big shopping center near Route 22 and MacArthur Road is promised and dropped.</dd>
+<dt>The build</dt><dd>Developer Kravco builds it on about 105 acres, for a reported $28 million.</dd>
+<dt>Opening ad</dt><dd>Before the doors open, the mall runs a newspaper ad: &ldquo;We're so sorry about the traffic.&rdquo;</dd>
+<dt>October 6, 1976</dt><dd>Lehigh Valley Mall opens with two department stores, JCPenney and Bamberger's, and more than 75 other shops.</dd>
+<dt>Out back</dt><dd>A three-screen movie theater follows. One of its first films: <i>Freaky Friday</i>.</dd>
+<dt>1995</dt><dd>A makeover removes the spiral ramp and the fountains.</dd>
+<dt>Later</dt><dd>The Bamberger's store became a Macy's.</dd>
+</dl>
+<p class="credit">Images in the video: Lehigh Valley Mall by Atwngirl (CC BY-SA 4.0) and Dough4872, MacArthur Road by Dough4872 (CC BY-SA 3.0), via Wikimedia Commons; 1976 mall ad from The Morning Call. LEHCO is not affiliated with Lehigh Valley Mall or its owners. Spot a mistake? <a href="mailto:{MAIL}">Tell us</a> and the correction gets pinned.</p>
+<p class="lede" style="margin-top:28px">What store do you miss the most? Tell us on <a href="{IG}" target="_blank" rel="noopener">Instagram</a> or <a href="{TT}" target="_blank" rel="noopener">TikTok</a>.</p>
+{SIGNUP('mall-bottom')}
+</div>
+</div></section>
+</main>"""
+out('lehigh-valley-mall.html', page('Lehigh Valley Mall at 50: the 1976 opening, the spiral ramp and the fountains', "The history of Lehigh Valley Mall in Whitehall Township, PA: opened October 6, 1976 with JCPenney and Bamberger's, a spiral ramp around a fountain, and a newspaper ad apologizing for the traffic.", '/lehigh-valley-mall.html', mall))
+
+CRUMV = '25cI2pZzr_w'
+crum = f"""{top('st')}
+<main>
+<section class="pagehead"><div class="wrap">
+<h1>J. Birney Crum Stadium: 22,000 seats, a helicopter, and the coach it is named for.</h1>
+<p class="lede">Allentown High outgrew its old field in 1946. Two years later it had a new stadium with more than 22,000 seats.</p>
+</div></section>
+<section class="sec tight"><div class="wrap">
+<div class="today">
+<a class="card big" href="https://www.youtube.com/shorts/{CRUMV}" data-yt="{CRUMV}" target="_blank" rel="noopener" aria-label="Play: J. Birney Crum Stadium"><img src="https://i.ytimg.com/vi/{CRUMV}/hqdefault.jpg" alt=""><span class="play">{TRI}</span><span class="meta"><strong>The whole story in sixty seconds</strong></span></a>
+<div><p class="when">Dedicated Friday night, September 17, 1948</p><h2>Thanksgiving 1948: a newspaper helicopter comes down on the field.</h2>
+<p class="lede">The new Allentown High School Stadium had more than 22,000 seats. In 1982 it took the name of the coach who was on the sideline that first night.</p>
+<div class="acts"><a class="btn" href="https://www.youtube.com/shorts/{CRUMV}" data-yt="{CRUMV}">{TRI} Watch the story</a></div></div>
+</div>
+{SIGNUP('crum-top', 'Like this story? Get one every Sunday.')}
+<div class="tl">
+<h2>How it went</h2>
+<dl>
+<dt>1946</dt><dd>Allentown High has outgrown its old field. At the Thanksgiving game, thousands of fans who can't get in listen on the radio.</dd>
+<dt>The plan</dt><dd>The school board approves a new stadium with more than 22,000 seats.</dd>
+<dt>September 17, 1948</dt><dd>The dedication game, on a Friday night: 18,500 people watch Allentown beat West Philadelphia, 12 to 6.</dd>
+<dt>Thanksgiving 1948</dt><dd>A newspaper helicopter comes down over the field.</dd>
+<dt>1951</dt><dd>Villanova beats Penn State there.</dd>
+<dt>1960s</dt><dd>The Eagles, Steelers and Jets come for preseason games.</dd>
+<dt>The coach</dt><dd>J. Birney Crum won 190 football games for Allentown High, and was still coaching that first night. He died in 1981.</dd>
+<dt>1982</dt><dd>The stadium takes his name: J. Birney Crum Stadium.</dd>
+</dl>
+<p class="credit">Images in the video: A.H.S. Stadium photos, drawing, pin, programs and postcard (1947-1965), J. Birney Crum portraits (c.1921, 1947) and Morning Call / Call-Chronicle clippings (1948, 1951, 1953), via Wikimedia Commons. LEHCO is not affiliated with the Allentown School District. Spot a mistake? <a href="mailto:{MAIL}">Tell us</a> and the correction gets pinned.</p>
+<p class="lede" style="margin-top:28px">Were you ever in those stands? Tell us on <a href="{IG}" target="_blank" rel="noopener">Instagram</a> or <a href="{TT}" target="_blank" rel="noopener">TikTok</a>.</p>
+{SIGNUP('crum-bottom')}
+</div>
+</div></section>
+</main>"""
+out('crum-stadium.html', page("J. Birney Crum Stadium history: Allentown's 1948 high school stadium", 'The history of J. Birney Crum Stadium in Allentown, PA: dedicated September 17, 1948 as Allentown High School Stadium with more than 22,000 seats, renamed for coach J. Birney Crum in 1982.', '/crum-stadium.html', crum))
+
 # story pages: same content, site look, working links
 SKIN = '''<!--lehco-skin-->''' + FONTS + '''<style>
 :root{--navy:#0b121c;--navy-deep:#0b121c;--gold:#e0aa3e;--gold-bright:#e0aa3e;--gold-dim:#e0aa3e;--cream:#efe6d2;--paper:#17263a;--white:#17263a;--ink:#efe6d2}
