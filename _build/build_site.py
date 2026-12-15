@@ -363,4 +363,5 @@ for f, _, _ in STORIES:
     open(p, 'w', encoding='utf-8').write(s)
 print('built', len(rows), 'episodes; towns', towns[:6])
 
+exec(open(os.path.join(here, 'build_episode_pages.py'), encoding='utf-8').read())
 exec(open(os.path.join(here, 'add_analytics.py'), encoding='utf-8').read())

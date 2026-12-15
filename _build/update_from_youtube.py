@@ -26,7 +26,22 @@ def main():
         root = ET.fromstring(data)
     except Exception as e:
         print('feed not readable, nothing changed:', e); return
-    ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
+    ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015', 'm': 'http://search.yahoo.com/mrss/'}
+    # 2026-12-14: keep each video's description for its episode page (build_episode_pages.py).
+    import json
+    tpath = os.path.join(here, 'episode-text.json')
+    texts = json.load(open(tpath, encoding='utf-8')) if os.path.exists(tpath) else {}
+    nt = 0
+    for e in root.findall('a:entry', ns):
+        v = (e.findtext('yt:videoId', '', ns) or '').strip()
+        d = (e.findtext('m:group/m:description', '', ns) or '').strip()
+        if re.fullmatch(r'[\w-]{11}', v) and d and not (texts.get(v) or {}).get('description'):
+            texts[v] = {'title': (e.findtext('a:title', '', ns) or '').strip(), 'description': d,
+                        'published': (e.findtext('a:published', '', ns) or '').strip(), 'privacy': 'public'}
+            nt += 1
+    if nt:
+        json.dump(texts, open(tpath, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('episode texts added:', nt)
     rows = list(csv.DictReader(open(path, encoding='utf-8')))
     have = {vid(r['youtube']) for r in rows}
     added = 0
