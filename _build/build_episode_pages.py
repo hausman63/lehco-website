@@ -102,7 +102,7 @@ for i, r in enumerate(_order):
     src = (f'<h2>Sources and images</h2>' + ''.join(f'<p class="src">{E(_strip_emoji(c))}</p>' for c in credits)) if credits else ''
     desc_meta = _strip_emoji(' '.join(body))[:155].rsplit(' ', 1)[0] + '...' if body else title
     ld = {"@context": "https://schema.org", "@type": "VideoObject", "name": title,
-          "description": _strip_emoji(' '.join(body))[:900] or title, "uploadDate": r['date'],
+          "description": _strip_emoji(' '.join(body))[:900] or title, "uploadDate": when_iso(r['date']),
           "thumbnailUrl": f"https://i.ytimg.com/vi/{v}/hqdefault.jpg", "embedUrl": f"https://www.youtube.com/embed/{v}",
           "contentUrl": f"https://www.youtube.com/shorts/{v}",
           "publisher": {"@type": "Organization", "name": "LEHCO", "url": "https://lehcobrand.com/"}}

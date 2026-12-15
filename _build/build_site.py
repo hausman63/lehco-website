@@ -25,6 +25,10 @@ def SIGNUP(key, head='Get one Lehigh County story like this every Sunday.', sub=
             f'<form class="signup" action="https://app.kit.com/forms/10222433/subscriptions" method="post">'
             f'<label for="nl-{key}">Email address</label><input id="nl-{key}" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">'
             f'<button class="btn" type="submit">Send me the week</button></form></div>')
+def when_iso(d):
+    """Upload date with time and time zone, as Google wants it. Videos go public at 8 AM Eastern."""
+    from zoneinfo import ZoneInfo
+    return datetime.datetime.strptime(d[:10], '%Y-%m-%d').replace(hour=8, tzinfo=ZoneInfo('America/New_York')).isoformat()
 def ytid(u):
     m = re.search(r'(?:v=|shorts/|youtu\.be/)([\w-]{11})', u or ''); return m.group(1) if m else ''
 rows = [r for r in rows if ytid(r['youtube'])]
@@ -164,7 +168,7 @@ home = f'''{top('')}
 </div></section>
 </main>'''
 ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "LEHCO: History of Lehigh County, PA", "itemListElement": [
-  {"@type": "ListItem", "position": i + 1, "item": {"@type": "VideoObject", "name": r['title'], "description": r['title'], "uploadDate": r['date'],
+  {"@type": "ListItem", "position": i + 1, "item": {"@type": "VideoObject", "name": r['title'], "description": r['title'], "uploadDate": when_iso(r['date']),
    "thumbnailUrl": f"https://i.ytimg.com/vi/{ytid(r['youtube'])}/hqdefault.jpg", "embedUrl": f"https://www.youtube.com/embed/{ytid(r['youtube'])}",
    "url": f"https://www.youtube.com/shorts/{ytid(r['youtube'])}"}} for i, r in enumerate(rows)]}
 eps = f'''{top('ep')}
